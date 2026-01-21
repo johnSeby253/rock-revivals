@@ -11,7 +11,7 @@ const Herosection = () => {
   }, []);
 
   return (
-    <div className="w-full h-screen flex flex-col  md:flex-row justify-center gap-6 items-center bg-black relative overflow-hidden">
+    <div className="w-full min-h-screen flex flex-col  md:flex-row justify-center gap-6 items-center bg-black relative overflow-hidden">
       
       {/* Diagonal White Shade */}
  {/* Diagonal Light Shade */}
