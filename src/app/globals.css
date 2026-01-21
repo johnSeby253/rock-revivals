@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Animate lines moving up/down and fading */
+@keyframes slideUpFade {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { opacity: 0.2; }
+  100% { transform: translateY(-400px); opacity: 0; }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes slideDownFade {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { opacity: 0.2; }
+  100% { transform: translateY(400px); opacity: 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Apply animations once */
+.up   { animation: slideUpFade 4s ease-in forwards; }
+.down { animation: slideDownFade 4s ease-in forwards; }
+
+/* Fade in the product as lines disappear */
+@keyframes revealProduct {
+  0%   { opacity: 0; transform: scale(0.8); }
+  50%  { opacity: 0.3; transform: scale(0.9); }
+  80%  { opacity: 0.7; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.product {
+  opacity: 0;
+  animation: revealProduct 4s ease-in forwards;
+  animation-delay: 0s; /* start immediately, lines fade with it */
+}
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+
+@keyframes diagonalLight {
+  0% {
+    transform: translateX(-100%) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(50%) rotate(-45deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(200%) rotate(-45deg);
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-diagonalLight {
+  animation: diagonalLight 4.9s linear infinite;
 }
