@@ -4,7 +4,7 @@ import React from 'react'
 
 const Cardsection = () => {
     return (
-        <div className="w-full min-h-[700px] py-30 md:py-0 bg-black flex flex-col">
+        <div className="w-full min-h-[700px] py-30 md:py-0 bg-black flex flex-col items-center justify-center">
             <div className="w-full h-[20%] flex items-center justify-center">
                 <h1 data-aos="fade-up" className="text-white text-3xl font-bold">
                     Our Trending Products

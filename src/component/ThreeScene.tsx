@@ -22,7 +22,7 @@ function WatchModel() {
     <primitive
       object={scene}
       scale={isMobile ? 0.35 : 0.5}          // 👈 smaller on mobile
-      position={[0, isMobile ? 0.3 : 0.6, 0]} // 👈 adjust vertical position
+      position={[0, isMobile ? 0.3 : 0.5, 0]} // 👈 adjust vertical position
       rotation={[0, Math.PI / 4, 0]}
     />
   );

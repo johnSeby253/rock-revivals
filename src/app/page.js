@@ -4,6 +4,7 @@ import Footer from '@/component/Footer'
 import Header from '@/component/Header'
 import Herosection from '@/component/Herosection'
 import ImageGallery from '@/component/ImageGallery '
+import MensSection from '@/component/MensSection'
 import ThreeDsection from '@/component/ThreeDsection'
 import React from 'react'
 
@@ -13,9 +14,9 @@ const page = () => {
       <Header />
       <Herosection />
       <Cardsection />
-      <ThreeDsection />
-      <ImageGallery />
       <Carsection />
+      <MensSection/>
+      <ImageGallery />
       <Footer />
     </div>
   )
